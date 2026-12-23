@@ -1,0 +1,283 @@
+
+/*=======================================================
+1-Polices
+=========================================================*/
+
+@font-face {
+    font-family: 'Poppins';
+    src: url('./fonts/poppins-v24-latin-regular.woff2');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Monsieur';
+    src: url('./fonts/monsieur-la-doulaise-v20-latin-regular.woff2');
+    font-weight: normal;
+    font-style: normal;
+
+}
+/*=======================================================
+2-Reset
+=========================================================*/
+{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+
+}
+/*=======================================================
+3-Variables
+=========================================================*/
+
+
+:root {
+    --color-bg: #fef0d3;
+    --color-text: #603b20;
+    --color-dark: #ffffff;
+    --color-primary: #ac624f;
+    --font-family: "Poppins", sans-serif;
+    --font-family-titre: "Monsieur", cursive;
+
+}
+/*=======================================================
+4-Body
+=========================================================*/
+
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    padding: 0.5%;
+
+}
+/*=======================================================
+5-Body
+=========================================================*/
+
+header {
+    padding: 1rem 1.5rem;/*16 px en haut et bas, 24 px à gauche et à droite*/
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+
+
+}
+
+header a {
+    color: var(--color-primary);
+    text-decoration: none;
+
+}
+.logo {
+    font-weight: bold;
+    font-size: 1.25rem;
+    color: var(--color-primary);
+    text-decoration: none;/*retire le solignement du lien*/
+}
+/*=======================================================
+6-Menu
+=========================================================*/
+
+.menu {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: flex-end;
+    /*Les éléments sont regroupés à la fin de l'axe principal.
+    (Los elementos se agrupan al final del eje principal
+    — normalmente a la derecha).*/
+    transition: background-color 0.25s;
+}
+
+.menu li {
+    flex: 1 1 calc(50% - 0.5rem);
+}
+
+.menu a{
+    display: block;
+    color: var(--color-text);
+    padding: 0.6rem 1rem;
+    border-radius: 0.25rem;
+    text-decoration: none;
+    transition: background-color 0.10s,color 0.10s;
+}
+
+.menu a:hover,
+.menu a:focus,
+.menu [aria-current="page"]
+{
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+}
+/*=======================================================
+7-Bouton Contact
+=========================================================*/
+.munu,
+.btn {
+    padding: 0.5rem 1.875rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+    transition: background-color 0.5s,color 0.5s;
+}
+
+
+
+.btn:hover {
+    background-color: var(--color-text);
+}
+/*=======================================================
+8-Main et Footer
+=========================================================*/
+main {
+    color: var(--color-primary);
+    margin-right: auto;
+    margin-left: auto;
+    max-width: 800px;
+
+}
+main a:hover{
+    color: var(--color-text);
+    text-decoration: underline wavy;
+}
+
+footer {
+    padding: 1rem 1.5rem;
+}
+/*=======================================================
+9-Home
+=========================================================*/
+.home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 5rem auto;
+   /* flex-wrap: wrap;*/
+
+}
+
+.home h1 {
+    font-family: var(--font-family-titre);
+    font-size: 72px;
+    color: var(--color-primary);
+    text-align: center;
+}
+
+.home p {
+    max-width: 60ch;
+    font-family: var(--font-family);
+    margin_bottom: 1rem;
+}
+/*=======================================================
+10-Galerie des recetes
+=========================================================*/
+
+.img{
+    display: grid;
+    grid-template-columns: 1fr; /*mobile: 1 colonne*/
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    margin-top: 2rem;
+
+}
+
+.img img
+{   display:block;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius:1.25rem;
+transition: box-shadow 0.25s,filter 0.25s;/*Transition fluide (0.25s):ombre portée(box-shadow)et filtres visuels*/
+    gad:2rem;
+}
+.img img:hover
+{
+    cursor: pointer ;
+    filter:contrast(1.1);
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.2);
+}
+.galerie
+{   display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    /*1 colonne sur téléphone, plusieurs sur ordinateur*/
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+
+    /*text-decoration: none;!*retire le solignement du lien*!*/
+}
+
+.carte{
+    background-color: var(--color-dark);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    transition: box-shadow 0.25s;
+}
+.carte:hover {
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.2);
+
+}
+
+.carte img{
+    display: block;
+    width: 100%;
+    aspect-ratio:4/3;/*toutes les images au même format*/
+    object-fit: cover;
+   /* transition: box-shadow 0.25s;
+    text-align: center;*/
+
+
+}
+.carte h2,
+.carte p{
+    padding: 0.5rem 1rem;
+}
+.carte h2{
+    padding-top: 1rem;
+    font-size: 1.125rem;/*18px*/
+}
+.carte p{
+    passing-botton:1rem;
+}
+/*===============================================================
+11-Responsive (mobile)
+================================================================*/
+
+@media (min-width:768px) {
+    header {
+        flex-direction: row;
+        justify-content: space-between;
+        allig-items: center; /* alignement vertical vertical centré*/
+
+
+    }
+
+    .menu {
+        gap: 0.5rem;
+    }
+
+    .menu li {
+        flex: 0 0 auto;
+    }
+}
+
+
+
+
+
+
+
+
+
