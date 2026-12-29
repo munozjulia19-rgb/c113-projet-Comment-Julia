@@ -51,7 +51,7 @@
 
 
 body {
-    font-family: var(--font-family);
+    font-family: var(--font-family),sans-serif;
     line-height: 1.6;
     color: var(--color-text);
     background-color: var(--color-bg);
@@ -172,7 +172,7 @@ footer {
 }
 
 .home h1 {
-    font-family: var(--font-family-titre);
+    font-family: var(--font-family-titre),sans-serif;
     font-weight: 400;/* la police n'existe pas en gras*/
     font-size:4.5rem; /*72px;*/
     color: var(--color-primary);
@@ -343,7 +343,7 @@ footer {
     color: var(--color-dark);
     border-radius: 0.5rem;
     text-decoration: none;
-    overflow-decoration:anywhere;/*l'e-mail ne dépasse pas sur téléphone*/
+    overflow-wrap:anywhere;/*l'e-mail ne dépasse pas sur téléphone*/
     transition: background-color 0.5s;
 
 }
@@ -364,7 +364,7 @@ footer {
     margin: 1.5rem auto;
 }
 .recipe h1{
-    font-family: var(--font-family-titre);
+    font-family: var(--font-family-titre),sans-serif;
     font-weight: 400;
     font-size:3rem;
     line-height: 1.3;
