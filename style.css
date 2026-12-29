@@ -5,22 +5,24 @@
 
 @font-face {
     font-family: 'Poppins';
-    src: url('./fonts/poppins-v24-latin-regular.woff2');
+    src: url('./fonts/poppins-v24-latin-regular.woff2') format("woff2");
     font-weight: 400;
     font-style: normal;
+    font-display: swap; /*affiche le texte tout de suite, même si la police chatge encore*/
 }
 
 @font-face {
     font-family: 'Monsieur';
-    src: url('./fonts/monsieur-la-doulaise-v20-latin-regular.woff2');
-    font-weight: normal;
+    src: url('./fonts/monsieur-la-doulaise-v20-latin-regular.woff2') format("woff2");
+    font-weight: 400;
     font-style: normal;
+    font-display: swap;
 
 }
 /*=======================================================
 2-Reset
 =========================================================*/
-{
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -35,9 +37,12 @@
     --color-bg: #fef0d3;
     --color-text: #603b20;
     --color-dark: #ffffff;
-    --color-primary: #ac624f;
+    --color-primary: #8a4636;
     --font-family: "Poppins", sans-serif;
     --font-family-titre: "Monsieur", cursive;
+    --space-small: 0.5rem;/*petit espace*/
+    --space-medium: 1rem;/*espace moyen*/
+    --space-large: 1.5rem;/*grand espace*/
 
 }
 /*=======================================================
@@ -54,11 +59,11 @@ body {
 
 }
 /*=======================================================
-5-Body
+5-header
 =========================================================*/
 
 header {
-    padding: 1rem 1.5rem;/*16 px en haut et bas, 24 px à gauche et à droite*/
+    padding: var(--space-medium) var(--space-large);/*16 px en haut et bas, 24 px à gauche et à droite*/
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -93,7 +98,7 @@ header a {
     /*Les éléments sont regroupés à la fin de l'axe principal.
     (Los elementos se agrupan al final del eje principal
     — normalmente a la derecha).*/
-    transition: background-color 0.25s;
+
 }
 
 .menu li {
@@ -119,36 +124,36 @@ header a {
 /*=======================================================
 7-Bouton Contact
 =========================================================*/
-.munu,
-.btn {
-    padding: 0.5rem 1.875rem;
-    font-size: 1rem;
-    border: none;
+
+/*.bouton contact*/
+.menu .btn{
+    padding: 0.6rem 1.875rem;
     border-radius: 0.5rem;
-    cursor: pointer;
-    background-color: var(--color-primary);
-    color: var(--color-dark);
-    transition: background-color 0.5s,color 0.5s;
+    transition: background-color 0.5s;
 }
 
-
-
-.btn:hover {
+.menu .btn:hover,
+.menu .btn:focus-visible {
     background-color: var(--color-text);
 }
 /*=======================================================
 8-Main et Footer
 =========================================================*/
 main {
-    color: var(--color-primary);
-    margin-right: auto;
-    margin-left: auto;
-    max-width: 800px;
+    color: var(--color-text);
+   margin: 0 auto;/*centre le contenu*/
+    max-width:50rem; /*800px;*/
 
 }
-main a:hover{
+main a,
+main a:visited{
+    color: var(--color-primary);
+}
+main a:hover,
+main a:focus
+{
     color: var(--color-text);
-    text-decoration: underline wavy;
+
 }
 
 footer {
@@ -162,67 +167,53 @@ footer {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    margin: 5rem auto;
-   /* flex-wrap: wrap;*/
+    margin: 3rem auto;
 
 }
 
 .home h1 {
     font-family: var(--font-family-titre);
-    font-size: 72px;
+    font-weight: 400;/* la police n'existe pas en gras*/
+    font-size:4.5rem; /*72px;*/
     color: var(--color-primary);
+    line-height: 1.2;
     text-align: center;
 }
 
 .home p {
     max-width: 60ch;
-    font-family: var(--font-family);
-    margin_bottom: 1rem;
+    margin-bottom: 1rem;
 }
 /*=======================================================
 10-Galerie des recetes
 =========================================================*/
-
-.img{
-    display: grid;
-    grid-template-columns: 1fr; /*mobile: 1 colonne*/
-    align-items: center;
-    gap: 1.5rem;
-    padding: 1.5rem;
-    margin-top: 2rem;
-
-}
-
-.img img
-{   display:block;
-    max-width: 100%;
-    height: auto;
-    object-fit: cover;
-    border-radius:1.25rem;
-transition: box-shadow 0.25s,filter 0.25s;/*Transition fluide (0.25s):ombre portée(box-shadow)et filtres visuels*/
-    gad:2rem;
-}
-.img img:hover
-{
-    cursor: pointer ;
-    filter:contrast(1.1);
-    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.2);
-}
 .galerie
 {   display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    /*1 colonne sur téléphone, plusieurs sur ordinateur*/
+    grid-template-columns: repeat(auto-fill, minmax(15.625rem, 1fr));/*250px, 1fr));*/
     gap: 1.5rem;
+    width: 100%;
     margin-top: 1.5rem;
-
-    /*text-decoration: none;!*retire le solignement du lien*!*/
 }
+/*Liens des cartes*/
+.galerie a{
+    color: var(--color-primary);
+    text-decoration: none;
+}
+.galerie a:hover,
+.galerie a:focus
+{
+    color: var(--color-text);
 
+
+
+
+}
 .carte{
     background-color: var(--color-dark);
+    border: 0.0625rem solid var(--color-primary);
     border-radius: 0.5rem;
     overflow: hidden;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    box-shadow:0 0.0625rem 0.1875rem rgba(0,0,0,0.15);/*0 1px 3px */
     transition: box-shadow 0.25s;
 }
 .carte:hover {
@@ -235,8 +226,7 @@ transition: box-shadow 0.25s,filter 0.25s;/*Transition fluide (0.25s):ombre port
     width: 100%;
     aspect-ratio:4/3;/*toutes les images au même format*/
     object-fit: cover;
-   /* transition: box-shadow 0.25s;
-    text-align: center;*/
+
 
 
 }
@@ -249,20 +239,149 @@ transition: box-shadow 0.25s,filter 0.25s;/*Transition fluide (0.25s):ombre port
     font-size: 1.125rem;/*18px*/
 }
 .carte p{
-    passing-botton:1rem;
+    padding-bottom: 1rem;
 }
 /*===============================================================
-11-Responsive (mobile)
+11-Image de fond de la carte d'accuil
 ================================================================*/
+.bienvenue{
+    width: min(75rem,94vw);/*largeur de la carte*/
+    min-height: 40rem;/*hauteur de la carte*/
+    padding: 1.5rem;
+    background-color: #1c1410; /*couleur de secours si l'image ne charge pas*/
+    background-image: linear-gradient(rgba(0,0,0,0.04),rgba(0,0,0,0.04)), url('img/font.webp');/*un voile noir par-dessus l'image la force du voile 0=rien,1=tout noir*/
+    background-size: cover;
+    background-position: center bottom;/*on voit les 2 dessets*/
+    background-repeat: no-repeat;
+    border: 0.0625rem solid var(--color-primary);
+    border-radius: 0.5rem;
 
-@media (min-width:768px) {
+
+
+
+}
+/*Mobile : la photo et le logo l'un sous l'autre*/
+.bienvenue-images{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 1.5rem auto;
+    max-width: 16.25rem;
+}
+/* le logo et photo:même taille*/
+.bienvenue-images img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 16rem;/*même hauteur pour les deux images*/
+    margin: 0 auto;
+    /*aspect-ratio: 1/1; les deux imagen sont carrées et de même taille*/
+    object-fit: contain; /*montre l'image en entier, san la couper*/
+    border: none;
+    border-radius: 1rem;/*coins arrondis*/
+
+
+}
+.bienvenue h1,
+.bienvenue h2,
+.bienvenue p {
+    color: var(--color-bg);
+}
+.bienvenue h2{
+    margin: 0.5rem;
+}
+.bienvenue p{
+    margin: 0 auto;
+}
+/*===============================================================
+12-Page Contact
+================================================================*/
+.contact-carte
+{
+    display: flex;
+    flex-wrap: wrap;/*les coordonnées pasent sous le logo s'il n'y a pas assez de place*/
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    gap: 1rem;
+    width: min(100%,94vw);/*petite matge sur les ôtes du téléphone*/
+
+    margin-top: 1.5rem;
+    padding: 1.5rem 1rem;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    background-color: var(--color-text);/*couleur de secors*/
+
+    /*le texte clair reste lisible sans l'image*/
+    background-image: url("img/fond-contact.webp");
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    border: 0.0625rem solid var(--color-primary);
+    border-radius: 0.5rem;
+    box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.15);
+
+}
+/*le bloc des coordonnées:20rem au maximum, plus petit sur téléphone*/
+.contact-carte div{
+    flex:0 1 20rem;
+}
+.contact-carte h2,
+.contact-carte p
+{
+    color: var(--color-bg);/*texte clair sur l'image sombre*/
+}
+.contact-carte img{
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 16rem;
+    object-fit: contain;
+    border-radius: 1rem;
+}
+.contact-carte a,
+.contact-carte a:visited{
+    display: block;
+    margin-top: 0.25rem;
+    padding: 0.75rem;
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+    border-radius: 0.5rem;
+    text-decoration: none;
+    overflow-decoration:anywhere;/*l'e-mail ne dépasse pas sur téléphone*/
+    transition: background-color 0.5s;
+
+}
+.contact-carte a:hover,
+.contact-carte a:focus
+{
+    color: var(--color-dark);
+}
+/*===============================================================
+13-Responsive (mobile) et Ordinateur
+================================================================*/
+/*768px*/
+@media (min-width:48rem)
+{
     header {
         flex-direction: row;
-        justify-content: space-between;
-        allig-items: center; /* alignement vertical vertical centré*/
+        /* allig-items: center;  alignement vertical vertical centré*/
 
 
     }
+    .bienvenue {
+        padding: 2.5rem;
+
+    }
+
+    /*Ordinateur : les 2photos côte à côte*/
+    .bienvenue-images {
+        grid-template-columns: 1fr 1fr;
+        max-width: 37.5rem;
+        object-fit: contain;
+    }
+
+
 
     .menu {
         gap: 0.5rem;
@@ -271,7 +390,29 @@ transition: box-shadow 0.25s,filter 0.25s;/*Transition fluide (0.25s):ombre port
     .menu li {
         flex: 0 0 auto;
     }
+    /*contact:logo à gauche, coordinnées à droite*/
+    .contact-carte{
+        padding: 2.5rem;
+    }
+
 }
+
+@media (min-width:64rem) {
+    /*seulement la page contact:la carte peut être plus large*/
+    main:has(.container-carte) {
+        width: min(75rem, 94%);
+    }
+    .contact_carte{
+        min-height: 40rem;
+        gap: 2rem;
+    }
+}
+
+
+
+
+
+
 
 
 
