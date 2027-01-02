@@ -185,11 +185,11 @@ footer {
     margin-bottom: 1rem;
 }
 /*=======================================================
-10-Galerie des recetes
+10-Galerie des recettes
 =========================================================*/
 .galerie
 {   display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(15.625rem, 1fr));/*250px, 1fr));*/
+    grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
     width: 100%;
     margin-top: 1.5rem;
@@ -320,6 +320,7 @@ footer {
 /*le bloc des coordonnées:20rem au maximum, plus petit sur téléphone*/
 .contact-carte div{
     flex:0 1 20rem;
+
 }
 .contact-carte h2,
 .contact-carte p
@@ -333,6 +334,8 @@ footer {
     height: 16rem;
     object-fit: contain;
     border-radius: 1rem;
+
+
 }
 .contact-carte a,
 .contact-carte a:visited{
